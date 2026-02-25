@@ -35,10 +35,14 @@
             guardarToolStripMenuItem = new ToolStripMenuItem();
             guardarComoToolStripMenuItem = new ToolStripMenuItem();
             salirToolStripMenuItem = new ToolStripMenuItem();
-            rtbEditor = new RichTextBox();
             editarToolStripMenuItem = new ToolStripMenuItem();
-            fuenteToolStripMenuItem = new ToolStripMenuItem();
+            tmiFuente = new ToolStripMenuItem();
             colorToolStripMenuItem = new ToolStripMenuItem();
+            rtbEditor = new RichTextBox();
+            ftdEditor = new FontDialog();
+            cldEditor = new ColorDialog();
+            sfdEditor = new SaveFileDialog();
+            ofdEditor = new OpenFileDialog();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -62,33 +66,58 @@
             // abrirToolStripMenuItem
             // 
             abrirToolStripMenuItem.Name = "abrirToolStripMenuItem";
-            abrirToolStripMenuItem.Size = new Size(224, 26);
+            abrirToolStripMenuItem.Size = new Size(189, 26);
             abrirToolStripMenuItem.Text = "Abrir";
+            abrirToolStripMenuItem.Click += abrirToolStripMenuItem_Click;
             // 
             // nuevoToolStripMenuItem
             // 
             nuevoToolStripMenuItem.Name = "nuevoToolStripMenuItem";
-            nuevoToolStripMenuItem.Size = new Size(224, 26);
+            nuevoToolStripMenuItem.Size = new Size(189, 26);
             nuevoToolStripMenuItem.Text = "Nuevo";
+            nuevoToolStripMenuItem.Click += nuevoToolStripMenuItem_Click;
             // 
             // guardarToolStripMenuItem
             // 
             guardarToolStripMenuItem.Name = "guardarToolStripMenuItem";
-            guardarToolStripMenuItem.Size = new Size(224, 26);
+            guardarToolStripMenuItem.Size = new Size(189, 26);
             guardarToolStripMenuItem.Text = "Guardar";
+            guardarToolStripMenuItem.Click += guardarToolStripMenuItem_Click;
             // 
             // guardarComoToolStripMenuItem
             // 
             guardarComoToolStripMenuItem.Name = "guardarComoToolStripMenuItem";
-            guardarComoToolStripMenuItem.Size = new Size(224, 26);
+            guardarComoToolStripMenuItem.Size = new Size(189, 26);
             guardarComoToolStripMenuItem.Text = "Guardar Como";
+            guardarComoToolStripMenuItem.Click += guardarComoToolStripMenuItem_Click;
             // 
             // salirToolStripMenuItem
             // 
             salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(224, 26);
+            salirToolStripMenuItem.Size = new Size(189, 26);
             salirToolStripMenuItem.Text = "Salir";
             salirToolStripMenuItem.Click += salirToolStripMenuItem_Click;
+            // 
+            // editarToolStripMenuItem
+            // 
+            editarToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { tmiFuente, colorToolStripMenuItem });
+            editarToolStripMenuItem.Name = "editarToolStripMenuItem";
+            editarToolStripMenuItem.Size = new Size(62, 24);
+            editarToolStripMenuItem.Text = "Editar";
+            // 
+            // tmiFuente
+            // 
+            tmiFuente.Name = "tmiFuente";
+            tmiFuente.Size = new Size(136, 26);
+            tmiFuente.Text = "Fuente";
+            tmiFuente.Click += tmiFuente_Click;
+            // 
+            // colorToolStripMenuItem
+            // 
+            colorToolStripMenuItem.Name = "colorToolStripMenuItem";
+            colorToolStripMenuItem.Size = new Size(136, 26);
+            colorToolStripMenuItem.Text = "Color";
+            colorToolStripMenuItem.Click += colorToolStripMenuItem_Click;
             // 
             // rtbEditor
             // 
@@ -98,25 +127,12 @@
             rtbEditor.Size = new Size(800, 422);
             rtbEditor.TabIndex = 2;
             rtbEditor.Text = "";
+            rtbEditor.TextChanged += rtbEditor_TextChanged;
             // 
-            // editarToolStripMenuItem
+            // ofdEditor
             // 
-            editarToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { fuenteToolStripMenuItem, colorToolStripMenuItem });
-            editarToolStripMenuItem.Name = "editarToolStripMenuItem";
-            editarToolStripMenuItem.Size = new Size(62, 24);
-            editarToolStripMenuItem.Text = "Editar";
-            // 
-            // fuenteToolStripMenuItem
-            // 
-            fuenteToolStripMenuItem.Name = "fuenteToolStripMenuItem";
-            fuenteToolStripMenuItem.Size = new Size(224, 26);
-            fuenteToolStripMenuItem.Text = "Fuente";
-            // 
-            // colorToolStripMenuItem
-            // 
-            colorToolStripMenuItem.Name = "colorToolStripMenuItem";
-            colorToolStripMenuItem.Size = new Size(224, 26);
-            colorToolStripMenuItem.Text = "Color";
+            ofdEditor.FileName = "ofdEditor";
+            ofdEditor.FileOk += ofdEditor_FileOk;
             // 
             // FrmEditor
             // 
@@ -145,7 +161,11 @@
         private ToolStripMenuItem salirToolStripMenuItem;
         private RichTextBox rtbEditor;
         private ToolStripMenuItem editarToolStripMenuItem;
-        private ToolStripMenuItem fuenteToolStripMenuItem;
+        private ToolStripMenuItem tmiFuente;
         private ToolStripMenuItem colorToolStripMenuItem;
+        private FontDialog ftdEditor;
+        private ColorDialog cldEditor;
+        private SaveFileDialog sfdEditor;
+        private OpenFileDialog ofdEditor;
     }
 }
